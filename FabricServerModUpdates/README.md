@@ -163,6 +163,7 @@ if errorlevel 1 exit /b 1
 
 cd /d "%SERVER_DIR%"
 java -jar server.jar --nogui
+pause
 ```
 
 Stop the server before running `--install`; installation is blocked if a
