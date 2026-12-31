@@ -149,6 +149,25 @@ Use `--help` to see the command-line options:
 py .\modrinth_update_checker.py --help
 ```
 
+## Using the checker in a server start script
+
+On Windows, run the checker before starting the Fabric server:
+
+```bat
+@echo off
+set "CHECKER_DIR=C:\path\to\FabricServerModUpdates"
+set "SERVER_DIR=C:\path\to\fabric-server"
+
+"%CHECKER_DIR%\.venv\Scripts\python.exe" "%CHECKER_DIR%\modrinth_update_checker.py" "%SERVER_DIR%\mods" --summary --minecraft-version 1.21.4 --install
+if errorlevel 1 exit /b 1
+
+cd /d "%SERVER_DIR%"
+java -jar server.jar --nogui
+```
+
+Stop the server before running `--install`; installation is blocked if a
+Minecraft server process is detected.
+
 ## Project lookup and version detection
 
 For each archive, the checker first reads the mod ID, display name, and installed
